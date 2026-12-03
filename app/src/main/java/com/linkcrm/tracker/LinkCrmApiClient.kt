@@ -95,7 +95,7 @@ data class ProblemDetails(
 
 sealed class ApiResult<out T> {
     data class Success<T>(val data: T) : ApiResult<T>()
-    data class HttpError(val code: Int, val title: String?, val detail: String?) : ApiResult<Nothing>()
+    data class HttpError(val code: Int, val title: String?, val detail: String? = null) : ApiResult<Nothing>()
     data class NetworkError(val isTimeout: Boolean, val message: String) : ApiResult<Nothing>()
 }
 
